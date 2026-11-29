@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: deal
+  datasource:
+    url: jdbc:postgresql://localhost:5432/deal_db
+    username: deal_user
+    password: deal_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate # Схему создаёт строго Liquibase, Hibernate только проверяет!
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+integration:
+  calculator:
+    base-url: http://localhost:8000/calculator
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

@@ -1,0 +1,6 @@
+# главный реестр миграций, который читает Spring Boot при старте
+databaseChangeLog:
+  # Подключаем первый файл с SQL-скриптами создания таблиц
+  - include:
+      file: db/changelog/001-create-tables.sql
+
