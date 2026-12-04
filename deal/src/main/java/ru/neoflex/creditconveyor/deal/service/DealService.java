@@ -12,15 +12,15 @@ import ru.neoflex.creditconveyor.deal.entity.Credit;
 import ru.neoflex.creditconveyor.deal.entity.Statement;
 import ru.neoflex.creditconveyor.deal.enums.ApplicationStatus;
 import ru.neoflex.creditconveyor.deal.enums.ChangeType;
+import ru.neoflex.creditconveyor.deal.mapper.DealMapper;
 import ru.neoflex.creditconveyor.deal.repository.ClientRepository;
 import ru.neoflex.creditconveyor.deal.repository.CreditRepository;
 import ru.neoflex.creditconveyor.deal.repository.StatementRepository;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.Period;
+import java.util.List;
 
 /**
  * Основной сервис бизнес-логики микросервиса deal.
@@ -34,15 +34,7 @@ public class DealService {
     private final StatementRepository statementRepository;
     private final CreditRepository creditRepository;
     private final CalculatorClient calculatorClient;
-
-    /**
-     * Проверяет, что клиенту исполнилось 18 полных лет.
-     */
-    private void validateAge(LocalDate birthdate) {
-        if (Period.between(birthdate, LocalDate.now()).getYears() < 18) {
-            throw new IllegalArgumentException("Клиент должен быть старше 18 лет");
-        }
-    }
+    private final DealMapper dealMapper;
 
     /**
      * Шаг 1 конвейера: создание клиента и заявки, запрос 4 кредитных предложений у MC calculator.
@@ -50,31 +42,20 @@ public class DealService {
     @Transactional
     public List<LoanOfferDto> createStatement(LoanStatementRequestDto request) {
         validateAge(request.getBirthdate());
-        log.info("Начало создания заявки для клиента: {} {}", request.getFirstName(), request.getLastName());
+        // Не логируем ФИО и персональные данные клиента
+        log.info("Создание заявки на кредит: сумма={}, срок={}", request.getAmount(), request.getTerm());
 
-        // 1. Собираем и сохраняем клиента в БД
-        Client client = Client.builder()
-                .firstName(request.getFirstName())
-                .lastName(request.getLastName())
-                .middleName(request.getMiddleName())
-                .birthDate(request.getBirthdate())
-                .email(request.getEmail())
-                .passport(PassportDto.builder()
-                        .series(request.getPassportSeries())
-                        .number(request.getPassportNumber())
-                        .build())
-                .build();
+        // 1. Маппим DTO в сущность Client через MapStruct и сохраняем в БД
+        Client client = dealMapper.toClient(request);
         client = clientRepository.save(client);
         log.info("Клиент сохранён в БД с clientId={}", client.getClientId());
 
-        // 2. Создаём заявку со статусом PREAPPROVAL и первой записью в истории
+        // 2. Создаём заявку; статус и запись в историю устанавливаются атомарно внутри Statement
         Statement statement = Statement.builder()
                 .client(client)
-                .status(ApplicationStatus.PREAPPROVAL)
                 .creationDate(LocalDateTime.now())
-                .statusHistory(new ArrayList<>())
                 .build();
-        addStatusHistory(statement, ApplicationStatus.PREAPPROVAL, ChangeType.AUTOMATIC);
+        statement.updateStatus(ApplicationStatus.PREAPPROVAL, ChangeType.AUTOMATIC);
 
         statement = statementRepository.save(statement);
         log.info("Заявка сохранена в БД с statementId={}", statement.getStatementId());
@@ -102,63 +83,36 @@ public class DealService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Заявка с ID " + offer.getStatementId() + " не найдена"));
 
-        // 2. Обновляем заявку: сохраняем выбранный оффер и переводим в статус APPROVED (выбор сделан вручную)
+        // 2. Сохраняем выбранный оффер и переводим в статус APPROVED (история обновится автоматически)
         statement.setAppliedOffer(offer);
-        statement.setStatus(ApplicationStatus.APPROVED);
-        addStatusHistory(statement, ApplicationStatus.APPROVED, ChangeType.MANUAL);
+        statement.updateStatus(ApplicationStatus.APPROVED, ChangeType.MANUAL);
         statementRepository.save(statement);
         log.info("Заявка statementId={} обновлена: статус APPROVED, оффер сохранён", statement.getStatementId());
 
-        // 3. Собираем полные данные для скоринга из сущности Client и выбранного LoanOfferDto
-        Client client = statement.getClient();
-        ScoringDataDto scoringData = ScoringDataDto.builder()
-                .amount(offer.getRequestedAmount())
-                .term(offer.getTerm())
-                .firstName(client.getFirstName())
-                .lastName(client.getLastName())
-                .middleName(client.getMiddleName())
-                .birthdate(client.getBirthDate())
-                .passportSeries(client.getPassport().getSeries())
-                .passportNumber(client.getPassport().getNumber())
-                .isInsuranceEnabled(offer.getIsInsuranceEnabled())
-                .isSalaryClient(offer.getIsSalaryClient())
-                .build();
+        // 3. Собираем полные данные для скоринга через MapStruct из двух источников (Client + LoanOfferDto)
+        ScoringDataDto scoringData = dealMapper.toScoringData(statement.getClient(), offer);
 
         // 4. Отправляем данные в MC calculator для полного расчёта кредита и графика платежей
         CreditDto creditDto = calculatorClient.calculateCredit(scoringData);
 
-        // 5. Сохраняем рассчитанный кредит в БД
-        Credit credit = Credit.builder()
-                .amount(creditDto.getAmount())
-                .term(creditDto.getTerm())
-                .monthlyPayment(creditDto.getMonthlyPayment())
-                .rate(creditDto.getRate())
-                .psk(creditDto.getPsk())
-                .paymentSchedule(creditDto.getPaymentSchedule())
-                .insuranceEnabled(creditDto.getIsInsuranceEnabled())
-                .salaryClient(creditDto.getIsSalaryClient())
-                .build();
+        // 5. Маппим CreditDto в сущность Credit и сохраняем в БД
+        Credit credit = dealMapper.toCredit(creditDto);
         credit = creditRepository.save(credit);
         log.info("Кредит сохранён в БД с creditId={}", credit.getCreditId());
 
         // 6. Привязываем кредит к заявке и переводим её в статус CC_APPROVED (автоматически)
         statement.setCredit(credit);
-        statement.setStatus(ApplicationStatus.CC_APPROVED);
-        addStatusHistory(statement, ApplicationStatus.CC_APPROVED, ChangeType.AUTOMATIC);
+        statement.updateStatus(ApplicationStatus.CC_APPROVED, ChangeType.AUTOMATIC);
         statementRepository.save(statement);
         log.info("Заявка statementId={} переведена в статус CC_APPROVED", statement.getStatementId());
     }
 
     /**
-     * Вспомогательный метод для добавления записи в JSONB-историю статусов заявки.
+     * Проверяет, что клиенту исполнилось 18 полных лет.
      */
-    private void addStatusHistory(Statement statement, ApplicationStatus status, ChangeType changeType) {
-        statement.getStatusHistory().add(
-                StatementStatusHistoryDto.builder()
-                        .status(status)
-                        .time(LocalDateTime.now())
-                        .changeType(changeType)
-                        .build()
-        );
+    private void validateAge(LocalDate birthdate) {
+        if (Period.between(birthdate, LocalDate.now()).getYears() < 18) {
+            throw new IllegalArgumentException("Клиент должен быть старше 18 лет");
+        }
     }
 }

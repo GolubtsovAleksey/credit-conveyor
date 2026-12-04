@@ -11,8 +11,10 @@ import ru.neoflex.creditconveyor.deal.client.CalculatorClient;
 import ru.neoflex.creditconveyor.deal.dto.*;
 import ru.neoflex.creditconveyor.deal.entity.Client;
 import ru.neoflex.creditconveyor.deal.entity.Credit;
+import ru.neoflex.creditconveyor.deal.entity.Passport;
 import ru.neoflex.creditconveyor.deal.entity.Statement;
 import ru.neoflex.creditconveyor.deal.enums.ApplicationStatus;
+import ru.neoflex.creditconveyor.deal.mapper.DealMapper;
 import ru.neoflex.creditconveyor.deal.repository.ClientRepository;
 import ru.neoflex.creditconveyor.deal.repository.CreditRepository;
 import ru.neoflex.creditconveyor.deal.repository.StatementRepository;
@@ -47,6 +49,9 @@ class DealServiceTest {
     @Mock
     private CalculatorClient calculatorClient;
 
+    @Mock
+    private DealMapper dealMapper;
+
     @InjectMocks
     private DealService dealService;
 
@@ -71,12 +76,8 @@ class DealServiceTest {
 
     @Test
     void createStatement_Success_ReturnsOffersWithStatementId() {
-        // Подготовка моков (Given)
-        Client savedClient = Client.builder()
-                .clientId(UUID.randomUUID())
-                .firstName("Ivan")
-                .lastName("Ivanov")
-                .build();
+        Client mappedClient = Client.builder().firstName("Ivan").lastName("Ivanov").build();
+        Client savedClient = Client.builder().clientId(UUID.randomUUID()).firstName("Ivan").lastName("Ivanov").build();
 
         Statement savedStatement = Statement.builder()
                 .statementId(statementId)
@@ -90,27 +91,25 @@ class DealServiceTest {
                 LoanOfferDto.builder().requestedAmount(new BigDecimal("300000")).term(12).build()
         );
 
-        when(clientRepository.save(any(Client.class))).thenReturn(savedClient);
+        when(dealMapper.toClient(validRequest)).thenReturn(mappedClient);
+        when(clientRepository.save(mappedClient)).thenReturn(savedClient);
         when(statementRepository.save(any(Statement.class))).thenReturn(savedStatement);
         when(calculatorClient.getLoanOffers(validRequest)).thenReturn(mockOffers);
 
-        // Выполнение (When)
         List<LoanOfferDto> result = dealService.createStatement(validRequest);
 
-        // Проверки (Then)
         assertNotNull(result);
         assertEquals(2, result.size());
-        // Убеждаемся, что каждому офферу присвоился ID созданной заявки
         result.forEach(offer -> assertEquals(statementId, offer.getStatementId()));
 
-        verify(clientRepository, times(1)).save(any(Client.class));
+        verify(dealMapper, times(1)).toClient(validRequest);
+        verify(clientRepository, times(1)).save(mappedClient);
         verify(statementRepository, times(1)).save(any(Statement.class));
         verify(calculatorClient, times(1)).getLoanOffers(validRequest);
     }
 
     @Test
     void createStatement_UnderageClient_ThrowsException() {
-        // Клиент младше 18 лет
         validRequest.setBirthdate(LocalDate.now().minusYears(17));
 
         IllegalArgumentException ex = assertThrows(
@@ -119,18 +118,16 @@ class DealServiceTest {
         );
 
         assertEquals("Клиент должен быть старше 18 лет", ex.getMessage());
-        // Ничего не должно сохраняться в БД при ошибке возраста
-        verifyNoInteractions(clientRepository, statementRepository, calculatorClient);
+        verifyNoInteractions(dealMapper, clientRepository, statementRepository, calculatorClient);
     }
 
     @Test
     void selectOffer_Success_UpdatesStatementAndSavesCredit() {
-        // Подготовка данных
         Client client = Client.builder()
                 .firstName("Ivan")
                 .lastName("Ivanov")
                 .birthDate(LocalDate.of(1995, 5, 15))
-                .passport(new PassportDto("1234", "567890"))
+                .passport(new Passport("1234", "567890"))
                 .build();
 
         Statement statement = Statement.builder()
@@ -152,33 +149,25 @@ class DealServiceTest {
                 .isSalaryClient(false)
                 .build();
 
-        CreditDto creditDto = CreditDto.builder()
-                .amount(new BigDecimal("330000"))
-                .term(12)
-                .monthlyPayment(new BigDecimal("27500"))
-                .rate(new BigDecimal("15.0"))
-                .psk(new BigDecimal("16.2"))
-                .isInsuranceEnabled(true)
-                .isSalaryClient(false)
-                .paymentSchedule(List.of())
-                .build();
-
+        ScoringDataDto scoringData = ScoringDataDto.builder().amount(new BigDecimal("300000")).term(12).build();
+        CreditDto creditDto = CreditDto.builder().amount(new BigDecimal("330000")).term(12).rate(new BigDecimal("15.0")).build();
+        Credit mappedCredit = Credit.builder().amount(new BigDecimal("330000")).term(12).build();
         Credit savedCredit = Credit.builder().creditId(UUID.randomUUID()).build();
 
         when(statementRepository.findById(statementId)).thenReturn(Optional.of(statement));
-        when(calculatorClient.calculateCredit(any(ScoringDataDto.class))).thenReturn(creditDto);
-        when(creditRepository.save(any(Credit.class))).thenReturn(savedCredit);
+        when(dealMapper.toScoringData(client, selectedOffer)).thenReturn(scoringData);
+        when(calculatorClient.calculateCredit(scoringData)).thenReturn(creditDto);
+        when(dealMapper.toCredit(creditDto)).thenReturn(mappedCredit);
+        when(creditRepository.save(mappedCredit)).thenReturn(savedCredit);
 
-        // Выполнение
         dealService.selectOffer(selectedOffer);
 
-        // Проверки
         assertEquals(ApplicationStatus.CC_APPROVED, statement.getStatus());
         assertEquals(selectedOffer, statement.getAppliedOffer());
         assertEquals(savedCredit, statement.getCredit());
-        assertEquals(2, statement.getStatusHistory().size()); // APPROVED + CC_APPROVED
+        assertEquals(2, statement.getStatusHistory().size());
 
-        verify(creditRepository, times(1)).save(any(Credit.class));
+        verify(creditRepository, times(1)).save(mappedCredit);
         verify(statementRepository, times(2)).save(statement);
     }
 
@@ -188,6 +177,6 @@ class DealServiceTest {
         when(statementRepository.findById(statementId)).thenReturn(Optional.empty());
 
         assertThrows(EntityNotFoundException.class, () -> dealService.selectOffer(offer));
-        verifyNoInteractions(calculatorClient, creditRepository);
+        verifyNoInteractions(dealMapper, calculatorClient, creditRepository);
     }
 }

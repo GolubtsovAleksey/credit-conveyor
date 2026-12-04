@@ -7,6 +7,7 @@ import org.hibernate.type.SqlTypes;
 import ru.neoflex.creditconveyor.deal.dto.LoanOfferDto;
 import ru.neoflex.creditconveyor.deal.dto.StatementStatusHistoryDto;
 import ru.neoflex.creditconveyor.deal.enums.ApplicationStatus;
+import ru.neoflex.creditconveyor.deal.enums.ChangeType;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -30,17 +31,16 @@ public class Statement {
     @Column(name = "statement_id")
     private UUID statementId;
 
-    // У одного клиента может быть несколько заявок
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "client_id", nullable = false)
     private Client client;
 
-    // Одна заявка привязывается к одному итоговому кредиту
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "credit_id")
     private Credit credit;
 
-    // Храним имя Enum строкой ("PREAPPROVAL"), а не числом
+    // Запрещаем Lombok генерировать публичный setStatus(), чтобы статус менялся ТОЛЬКО через updateStatus()
+    @Setter(AccessLevel.NONE)
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 50)
     private ApplicationStatus status;
@@ -48,7 +48,6 @@ public class Statement {
     @Column(name = "creation_date", nullable = false)
     private LocalDateTime creationDate;
 
-    // Выбранное клиентом предложение в формате JSONB
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "applied_offer", columnDefinition = "jsonb")
     private LoanOfferDto appliedOffer;
@@ -59,9 +58,26 @@ public class Statement {
     @Column(name = "ses_code", length = 50)
     private String sesCode;
 
-    // История переходов статусов заявки в формате JSONB
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "status_history", columnDefinition = "jsonb", nullable = false)
     @Builder.Default
     private List<StatementStatusHistoryDto> statusHistory = new ArrayList<>();
+
+    /**
+     * Единая точка смены статуса заявки: обновляет текущий статус
+     * и автоматически записывает событие в историю изменений.
+     */
+    public void updateStatus(ApplicationStatus newStatus, ChangeType changeType) {
+        this.status = newStatus;
+        if (this.statusHistory == null) {
+            this.statusHistory = new ArrayList<>();
+        }
+        this.statusHistory.add(
+                StatementStatusHistoryDto.builder()
+                        .status(newStatus)
+                        .time(LocalDateTime.now())
+                        .changeType(changeType)
+                        .build()
+        );
+    }
 }

@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-import ru.neoflex.creditconveyor.deal.dto.PassportDto;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -41,8 +40,8 @@ public class Client {
     @Column(name = "email", nullable = false)
     private String email;
 
-    // Hibernate 6 автоматически конвертирует PassportDto в PostgreSQL JSONB и обратно
+    // Hibernate 6 автоматически конвертирует Passport в PostgreSQL JSONB и обратно
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "passport", columnDefinition = "jsonb", nullable = false)
-    private PassportDto passport;
+    private Passport passport;
 }

@@ -1,13 +1,8 @@
 package ru.neoflex.creditconveyor.deal.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 import ru.neoflex.creditconveyor.deal.dto.LoanOfferDto;
 import ru.neoflex.creditconveyor.deal.dto.LoanStatementRequestDto;
@@ -16,37 +11,35 @@ import ru.neoflex.creditconveyor.deal.service.DealService;
 import java.util.List;
 
 /**
- * REST-контроллер микросервиса deal (обработка заявок и выбор кредитных предложений).
+ * Реализация REST-контроллера микросервиса deal.
  */
 @Slf4j
 @RestController
-@RequestMapping("/deal")
 @RequiredArgsConstructor
-@Tag(name = "Deal Controller", description = "Управление кредитными заявками и предложениями")
-public class DealController {
+public class DealController implements DealApi {
 
     private final DealService dealService;
 
-    /**
-     * Расчёт возможных условий кредита (4 предложения) и сохранение заявки в БД.
-     */
-    @PostMapping("/statement")
-    @Operation(summary = "Создать заявку и получить 4 кредитных предложения")
-    public List<LoanOfferDto> createStatement(@Valid @RequestBody LoanStatementRequestDto request) {
-        log.info("Входящий запрос POST /deal/statement: {}", request);
+    //Обернул ответы контроллера в ResponseEntity для явного управления HTTP-статусами
+    @Override
+    public ResponseEntity<List<LoanOfferDto>> createStatement(LoanStatementRequestDto request) {
+        // Не выводим весь request в лог, чтобы не раскрывать персональные данные клиента
+        log.info("Входящий запрос POST /deal/statement (сумма={}, срок={})",
+                request.getAmount(), request.getTerm());
+
         List<LoanOfferDto> offers = dealService.createStatement(request);
+
         log.info("Ответ на POST /deal/statement: сформировано {} предложений", offers.size());
-        return offers;
+        return ResponseEntity.ok(offers);
     }
 
-    /**
-     * Выбор одного из 4 предложений, полный расчёт кредита в calculator и сохранение в БД.
-     */
-    @PostMapping("/offer/select")
-    @Operation(summary = "Выбрать одно из кредитных предложений")
-    public void selectOffer(@Valid @RequestBody LoanOfferDto offer) {
-        log.info("Входящий запрос POST /deal/offer/select: {}", offer);
+    @Override
+    public ResponseEntity<Void> selectOffer(LoanOfferDto offer) {
+        log.info("Входящий запрос POST /deal/offer/select для statementId={}", offer.getStatementId());
+
         dealService.selectOffer(offer);
+
         log.info("Запрос POST /deal/offer/select для statementId={} успешно завершён", offer.getStatementId());
+        return ResponseEntity.ok().build();
     }
 }
