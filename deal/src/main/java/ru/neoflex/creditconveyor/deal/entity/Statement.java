@@ -41,7 +41,7 @@ public class Statement {
 
     // Запрещаем Lombok генерировать публичный setStatus(), чтобы статус менялся ТОЛЬКО через updateStatus()
     @Setter(AccessLevel.NONE)
-    @Enumerated(EnumType.STRING)
+    @Enumerated(EnumType.STRING)  // Сохраняет enum в БД как текст ("PREAPPROVAL", "APPROVED"), а не как порядковый номер (0, 1)
     @Column(name = "status", nullable = false, length = 50)
     private ApplicationStatus status;
 
@@ -50,7 +50,8 @@ public class Statement {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "applied_offer", columnDefinition = "jsonb")
-    private LoanOfferDto appliedOffer;
+    private LoanOfferDto appliedOffer;    // примененное предложение
+
 
     @Column(name = "sign_date")
     private LocalDateTime signDate;
