@@ -1,0 +1,77 @@
+@use '../../styles/variables' as *;
+
+/**
+ * Стили блока - How to get a card (.how-to-get).
+ * 3 колонки шагов с кружками и разделительными линиями.
+ */
+.how-to-get {
+  margin-top: 64px;
+
+  &__title {
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    color: #000000;
+    margin-bottom: 32px;
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); // 3 равные колонки для шагов
+    gap: 48px;
+    list-style: none; // убираем стандартную нумерацию браузера, так как рисую свои кружки
+  }
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__step-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  &__number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%; // делает из квадрата 48x48 идеальный круг
+    background-color: #d9d9d9;
+    color: #000000;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; // запрещает сжимать круг
+  }
+
+  &__line {
+    flex: 1; // линия занимает всё оставшееся место справа от круга
+    height: 2px;
+    background-color: rgba(128, 128, 128, 0.2);
+  }
+
+  &__text {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #000000;
+    max-width: 340px;
+
+    // Добавил адаптивность
+    @media (max-width: 768px) {
+      .how-to-get {
+        &__steps {
+          grid-template-columns: 1fr; // шаги друг под другом на мобильных
+          gap: 32px;
+        }
+      }
+    }
+  }
+}

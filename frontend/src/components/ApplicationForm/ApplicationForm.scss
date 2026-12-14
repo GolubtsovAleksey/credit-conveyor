@@ -1,0 +1,228 @@
+@use '../../styles/variables' as *;
+
+/**
+ * Стили формы оформления заявки (.application-form).
+ * Включает карточку выбора суммы со слайдером и сетку из 8 полей ввода.
+ */
+.application-form {
+  margin-top: 64px;
+
+  &__card {
+    background-color: $color-white;
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  &__top {
+    display: flex;
+    align-items: stretch;
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+
+  &__slider-box {
+    flex: 1;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  &__step {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+  }
+
+  &__amount-control {
+    border: 1px solid $color-border;
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+
+  &__amount-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 16px;
+  }
+
+  &__amount-current {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 12px;
+  }
+
+  &__range {
+    width: 100%;
+    accent-color: #5b35d5; //  цвет бегунка слайдера из макета
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+
+  &__limits {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 500;
+    color: #786d6d;
+  }
+
+  &__divider {
+    width: 1px;
+    border-left: 1px dashed rgba(128, 128, 128, 0.4); // вертикальная пунктирная линия из макета
+  }
+
+  &__summary {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__summary-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 16px;
+  }
+
+  &__summary-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    max-width: 220px;
+  }
+
+  &__contacts-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 24px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); // 4 равные колонки для полей ввода
+    gap: 20px 16px;
+    margin-bottom: 24px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1a202c;
+  }
+
+  &__required {
+    color: #e53e3e; // красная звёздочка обязательного поля
+  }
+
+  &__input {
+    height: 40px;
+    padding: 0 16px;
+    background-color: #f9f5e3; // кремовый фон полей из макета
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 6px;
+    font-size: 14px;
+    color: $color-text-dark;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: #808080;
+    }
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; // прижимает кнопку Continue к правому краю
+    gap: 24px;
+  }
+
+  &__success {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2f855a;
+  }
+
+  &__submit {
+    background-color: $color-primary;
+    color: $color-white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 36px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-primary-hover;
+
+      // Добавил адаптивность
+      @media (max-width: 992px) {
+        .application-form {
+          &__top {
+            flex-direction: column;
+          }
+
+          &__divider {
+            width: 100%;
+            height: 1px;
+            border-left: none;
+            border-top: 1px dashed rgba(128, 128, 128, 0.4);
+          }
+
+          &__grid {
+            grid-template-columns: repeat(2, 1fr); // 2 колонки полей на планшете
+          }
+        }
+      }
+
+      @media (max-width: 576px) {
+        .application-form {
+          padding: 0;
+
+          &__card {
+            padding: 24px 16px;
+          }
+
+          &__grid {
+            grid-template-columns: 1fr; // 1 колонка полей на телефоне
+          }
+
+          &__footer {
+            flex-direction: column;
+            align-items: stretch;
+          }
+        }
+      }
+    }
+  }
+}

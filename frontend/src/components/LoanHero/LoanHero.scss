@@ -1,0 +1,119 @@
+@use '../../styles/variables' as *;
+
+/**
+ * Стили главного баннера  (.loan-hero).
+ * Градиент, скругление и отступы перенесены из макета Figma.
+ */
+.loan-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 24px;
+  padding: 48px 32px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(203, 213, 224, 0.62) 0%, rgba(254, 235, 200, 0.56) 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  &__content {
+    max-width: 620px;
+  }
+
+  &__title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: $color-white;
+    margin-bottom: 32px;
+  }
+
+  &__subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $color-text-main;
+    margin-bottom: 32px;
+  }
+
+  &__terms {
+    display: flex;
+    gap: 64px; // расстояние между тремя колонками условий
+    margin-bottom: 32px;
+  }
+
+  &__term-item {
+    display: flex;
+    flex-direction: column; // ставит цифру над подписью
+    gap: 8px;
+  }
+
+  &__term-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #3d3d3d;
+  }
+
+  &__term-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #3d3d3d;
+  }
+
+  &__button {
+    background-color: $color-primary;
+    color: $color-white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+  }
+
+  &__image-wrapper {
+    flex-shrink: 0; // запрещает сжимать карту на узких экранах
+  }
+
+  &__image {
+    width: 380px;
+    height: auto;
+    display: block;
+
+    @media (max-width: 992px) {
+      .loan-hero {
+        flex-direction: column; // ставит картинку карты под текст на планшетах и телефонах
+        text-align: center;
+
+        &__terms {
+          justify-content: center;
+          gap: 32px;
+        }
+
+        &__image {
+          width: 100%;
+          max-width: 340px;
+        }
+      }
+    }
+    // Добавил адаптивность
+    @media (max-width: 576px) {
+      .loan-hero {
+        padding: 32px 20px;
+
+        &__title {
+          font-size: 32px;
+        }
+
+        &__terms {
+          flex-direction: column;
+          gap: 16px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+@use '../../styles/variables' as *;
+
+/**
+ * Стили подвала сайта (.footer).
+ * Фон, отступы и сетка ссылок перенес из макета.
+ */
+.footer {
+  margin-top: 96px;
+  padding: 64px 0 96px;
+  background-color: $color-footer-bg;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__logo-img {
+    height: 50px;
+    width: auto;
+    display: block;
+    filter: brightness(0);
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__phone {
+    font-size: 30px;
+    font-weight: 700;
+    color: #000000;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__email {
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-text-main;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap; // переносит ссылки на вторую строку, как в макете
+    gap: 16px 32px;
+    margin-bottom: 32px;
+  }
+
+  &__link {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__divider {
+    height: 2px;
+    background-color: $color-white;
+    margin-bottom: 32px;
+  }
+
+  &__cookies {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $color-text-main;
+
+    // Добавил адаптивность
+    @media (max-width: 768px) {
+      .footer {
+        &__top {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 24px;
+        }
+
+        &__phone {
+          font-size: 24px;
+        }
+      }
+    }
+  }
+}

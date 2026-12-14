@@ -1,0 +1,118 @@
+@use '../../styles/variables' as *;
+
+/**
+ * Стили вкладок и сетки карточек преимуществ (.card-tabs).
+ * Верхний ряд (3 карточки) и нижний ряд (2 широкие) построены через CSS Grid.
+ */
+.card-tabs {
+  margin-top: 48px;
+
+  &__nav {
+    display: flex;
+    gap: 32px;
+    border-bottom: 2px solid rgba(128, 128, 128, 0.2); // серая линия во всю ширину под табами
+    margin-bottom: 48px;
+  }
+
+  &__tab {
+    background: none;
+    border: none;
+    padding: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-text-muted;
+    cursor: pointer;
+    position: relative;
+    bottom: -2px; // накладывает активное подчёркивание поверх серой линии
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease;
+
+    &--active {
+      border-bottom-color: $color-text-muted; // нижняя полоска активного таба
+    }
+
+    &:hover {
+      color: $color-text-dark;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); // 6 равных колонок для гибкой сетки 3 + 2
+    gap: 40px;
+  }
+
+  &__card {
+    grid-column: span 2; // верхние карточки занимают по 2 колонки из 6 (3 в ряд)
+    background-color: $color-card-light;
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+    &--blue {
+      background-color: $color-card-blue; // голубоватый фон для 2-й и 4-й карточек из макета
+    }
+
+    &--wide {
+      grid-column: span 3; // нижние карточки занимают по 3 колонки из 6 (2 в ряд)
+    }
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  &__card-title {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000000;
+    margin-bottom: 16px;
+  }
+
+  &__card-text {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #000000;
+  }
+
+  &__placeholder {
+    background-color: $color-card-light;
+    border-radius: 28px;
+    padding: 32px;
+    font-size: 16px;
+    font-weight: 500;
+
+    // Добавил адаптивность
+    @media (max-width: 992px) {
+      .card-tabs {
+        &__grid {
+          grid-template-columns: repeat(2, 1fr); // 2 колонки на планшете
+          gap: 24px;
+        }
+
+        &__card,
+        &__card--wide {
+          grid-column: span 1;
+        }
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card-tabs {
+        &__nav {
+          flex-wrap: wrap;
+          gap: 16px;
+        }
+
+        &__grid {
+          grid-template-columns: 1fr; // 1 колонка на телефоне
+        }
+      }
+    }
+  }
+}
