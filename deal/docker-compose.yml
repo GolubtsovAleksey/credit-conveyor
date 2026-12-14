@@ -1,0 +1,15 @@
+services:
+  postgres-deal:
+    image: postgres:16-alpine
+    container_name: deal-postgres
+    environment:
+      POSTGRES_DB: deal_db
+      POSTGRES_USER: deal_user
+      POSTGRES_PASSWORD: deal_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_deal_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_deal_data:
