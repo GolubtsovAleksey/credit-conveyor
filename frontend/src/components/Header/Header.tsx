@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom';
 import './Header.scss';
 
 /**
- * Шапка сайта - <header>.
- * Содержит логотип NeoBank, навигационное меню <nav> и кнопку входа.
+ * это шапка сайта - <header>.
+ * она содержит логотип NeoBank, навигационное меню <nav> и кнопку входа.
  */
 export function Header() {
   return (

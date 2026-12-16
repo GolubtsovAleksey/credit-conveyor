@@ -1,13 +1,13 @@
 @use '../../styles/variables' as *;
 
 /**
- * Стили шапки сайта (.header, &__logo, &__menu).
- * Выравнивание элементов в строку реализовано через Flexbox.
+ * тут стили шапки сайта (.header, &__logo, &__menu).
+ * выравнял элементы в строку через Flexbox.
  */
 .header {
   padding: 16px 0;
 
-  // "&__container" в SCSS превратится в ".header__container"
+  // "&__container" в SCSS - превратится в ".header__container"
   &__container {
     display: flex; // логотип, меню и кнопка в один ряд
     align-items: center; // Выравнивает по вертикали по центру

@@ -2,8 +2,8 @@ import cardImg from '../../assets/credit-card.png';
 import './LoanHero.scss';
 
 /**
- * Главный баннер страницы кредита (Platinum digital credit card).
- * Отображает условия карты, изображение карты и кнопку плавного перехода к форме.
+ * это главный баннер страницы - Platinum digital credit card.
+ * показывает условия карты, изображение карты и кнопку перехода к форме.
  */
 export function LoanHero() {
   const handleScrollToForm = () => {

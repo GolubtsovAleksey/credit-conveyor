@@ -6,8 +6,8 @@ import { ApplicationForm } from '../components/ApplicationForm/ApplicationForm';
 import { Footer } from '../components/Footer/Footer';
 
 /**
- * Страница оформления кредитной карты (/loan).
- * Собирает все основные секции страницы (шапка, баннер, табы, форма, подвал).
+ * Это страница для оформления кредитной карты (/loan).
+ * тут собраны все секции страницы (шапка, баннер, табы, форма, подвал).
  */
 export function LoanPage() {
   return (

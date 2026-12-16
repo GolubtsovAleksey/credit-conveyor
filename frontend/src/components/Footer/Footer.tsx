@@ -15,8 +15,8 @@ const FOOTER_LINKS = [
 ];
 
 /**
- * Подвал сайта - <footer>.
- * Содержит логотип Neoflex, контакты, навигационные ссылки и информацию о cookies.
+ * это подвал
+ * тут лежит логотип Neoflex, контакты, навигационные ссылки и информацию о cookies.
  */
 export function Footer() {
   return (

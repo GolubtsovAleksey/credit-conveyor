@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react';
 import './ApplicationForm.scss';
 
 /**
- * Форма оформления заявки (Customize your card — Step 1 of 5).
- * Тут интерактивный слайдер суммы кредита и поля контактной информации.
+ * это форма оформления заявки (Customize your card — Step 1 of 5).
+ * тут есть интерактивный слайдер суммы кредита и поля контактной информации.
  */
 export function ApplicationForm() {
   const [amount, setAmount] = useState<number>(150000); // выбранная сумма на слайдере

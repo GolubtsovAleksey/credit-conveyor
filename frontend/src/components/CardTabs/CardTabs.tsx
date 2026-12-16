@@ -9,7 +9,7 @@ import './CardTabs.scss';
 type TabKey = 'about' | 'rates' | 'cashback' | 'faq'; // допустимые ключи вкладок
 
 /**
- * Секция с переключением вкладок (About card, Rates, Cashback, FAQ)
+ * это секция с переключением вкладок (About card, Rates, Cashback, FAQ)
  * и сеткой из 5 карточек преимуществ кредитной карты.
  */
 export function CardTabs() {
