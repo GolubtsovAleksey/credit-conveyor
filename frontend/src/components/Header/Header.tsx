@@ -5,7 +5,7 @@ import './Header.scss';
  * это шапка сайта - <header>.
  * она содержит логотип NeoBank, навигационное меню <nav> и кнопку входа.
  */
-export function Header() {
+export const Header = () => {
   return (
     <header className="header">
       <div className="container header__container">
@@ -44,4 +44,4 @@ export function Header() {
       </div>
     </header>
   );
-}
+};

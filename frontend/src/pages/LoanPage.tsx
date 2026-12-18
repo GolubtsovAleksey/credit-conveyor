@@ -9,7 +9,7 @@ import { Footer } from '../components/Footer/Footer';
  * Это страница для оформления кредитной карты (/loan).
  * тут собраны все секции страницы (шапка, баннер, табы, форма, подвал).
  */
-export function LoanPage() {
+export const LoanPage = () => {
   return (
     <>
       <Header />
@@ -22,4 +22,4 @@ export function LoanPage() {
       <Footer />
     </>
   );
-}
+};

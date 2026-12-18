@@ -4,7 +4,7 @@ import './HowToGetCard.scss';
  * это секция (как получить карту) с инструкцией из 3-х этапов.
  * применил нумерованный <ol>.
  */
-export function HowToGetCard() {
+export const HowToGetCard = () => {
   return (
     <section className="how-to-get">
       <h2 className="how-to-get__title">How to get a card</h2>
@@ -42,4 +42,4 @@ export function HowToGetCard() {
       </ol>
     </section>
   );
-}
+};

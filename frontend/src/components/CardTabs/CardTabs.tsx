@@ -12,7 +12,7 @@ type TabKey = 'about' | 'rates' | 'cashback' | 'faq'; // допустимые к
  * это секция с переключением вкладок (About card, Rates, Cashback, FAQ)
  * и сеткой из 5 карточек преимуществ кредитной карты.
  */
-export function CardTabs() {
+export const CardTabs = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('about'); // хранит текущую выбранную вкладку
 
   return (
@@ -110,4 +110,4 @@ export function CardTabs() {
       )}
     </section>
   );
-}
+};

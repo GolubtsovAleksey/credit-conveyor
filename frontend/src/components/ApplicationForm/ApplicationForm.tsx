@@ -5,7 +5,7 @@ import './ApplicationForm.scss';
  * это форма оформления заявки (Customize your card — Step 1 of 5).
  * тут есть интерактивный слайдер суммы кредита и поля контактной информации.
  */
-export function ApplicationForm() {
+export const ApplicationForm = () => {
   const [amount, setAmount] = useState<number>(150000); // выбранная сумма на слайдере
   const [submitted, setSubmitted] = useState<boolean>(false); // флаг отправки формы
 
@@ -181,4 +181,4 @@ export function ApplicationForm() {
       </form>
     </section>
   );
-}
+};

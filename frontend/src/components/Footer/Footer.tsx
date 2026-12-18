@@ -18,7 +18,7 @@ const FOOTER_LINKS = [
  * это подвал
  * тут лежит логотип Neoflex, контакты, навигационные ссылки и информацию о cookies.
  */
-export function Footer() {
+export const Footer = () => {
   return (
     <footer className="footer">
       <div className="container">
@@ -59,4 +59,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+};

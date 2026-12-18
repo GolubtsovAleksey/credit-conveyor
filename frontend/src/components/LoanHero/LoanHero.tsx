@@ -5,7 +5,7 @@ import './LoanHero.scss';
  * это главный баннер страницы - Platinum digital credit card.
  * показывает условия карты, изображение карты и кнопку перехода к форме.
  */
-export function LoanHero() {
+export const LoanHero = () => {
   const handleScrollToForm = () => {
     const formElement = document.getElementById('apply-form');
     formElement?.scrollIntoView({ behavior: 'smooth' }); // плавный скролл до формы внизу
@@ -46,4 +46,4 @@ export function LoanHero() {
       </div>
     </section>
   );
-}
+};
