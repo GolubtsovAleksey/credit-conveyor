@@ -1,8 +1,8 @@
 @use '../../styles/variables' as *;
 
 /**
- * тут стили формы оформления заявки - .application-form
- * Включает карточку выбора суммы со слайдером и сетку из 8 полей ввода.
+ * Стили сетки и каркаса формы оформления заявки - .application-form.
+ * Стили самих инпутов, селекта, слайдера и разделителей вынесены в shared/ui.
  */
 .application-form {
   margin-top: 64px;
@@ -44,47 +44,6 @@
     color: #000000;
   }
 
-  &__amount-control {
-    border: 1px solid $color-border;
-    border-radius: 10px;
-    padding: 20px 24px;
-  }
-
-  &__amount-label {
-    display: block;
-    font-size: 16px;
-    font-weight: 500;
-    color: #000000;
-    margin-bottom: 16px;
-  }
-
-  &__amount-current {
-    font-size: 16px;
-    font-weight: 500;
-    color: #000000;
-    margin-bottom: 12px;
-  }
-
-  &__range {
-    width: 100%;
-    accent-color: #5b35d5; //  цвет бегунка слайдера из макета
-    cursor: pointer;
-    margin-bottom: 8px;
-  }
-
-  &__limits {
-    display: flex;
-    justify-content: space-between;
-    font-size: 16px;
-    font-weight: 500;
-    color: #786d6d;
-  }
-
-  &__divider {
-    width: 1px;
-    border-left: 1px dashed rgba(128, 128, 128, 0.4); // вертикальная пунктирная линия из макета
-  }
-
   &__summary {
     flex: 1;
     display: flex;
@@ -103,8 +62,10 @@
     font-size: 16px;
     font-weight: 500;
     color: #000000;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    margin-bottom: 12px;
+  }
+
+  &__summary-divider {
     max-width: 220px;
   }
 
@@ -128,36 +89,6 @@
     gap: 8px;
   }
 
-  &__label {
-    font-size: 16px;
-    font-weight: 500;
-    color: #1a202c;
-  }
-
-  &__required {
-    color: #e53e3e; // красная звёздочка обязательного поля
-  }
-
-  &__input {
-    height: 40px;
-    padding: 0 16px;
-    background-color: #f9f5e3; // кремовый фон полей из макета
-    border: 1px solid rgba(128, 128, 128, 0.2);
-    border-radius: 6px;
-    font-size: 14px;
-    color: $color-text-dark;
-    outline: none;
-    transition: border-color 0.2s ease;
-
-    &::placeholder {
-      color: #808080;
-    }
-
-    &:focus {
-      border-color: $color-primary;
-    }
-  }
-
   &__footer {
     display: flex;
     align-items: center;
@@ -168,7 +99,7 @@
   &__success {
     font-size: 14px;
     font-weight: 500;
-    color: #2f855a;
+    color: $color-success;
   }
 
   &__submit {
@@ -182,47 +113,47 @@
     cursor: pointer;
     transition: background-color 0.2s ease;
 
-    &:hover {
+    &:hover:not(:disabled) {
       background-color: $color-primary-hover;
+    }
 
-      // Добавил адаптивность
-      @media (max-width: 992px) {
-        .application-form {
-          &__top {
-            flex-direction: column;
-          }
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
 
-          &__divider {
-            width: 100%;
-            height: 1px;
-            border-left: none;
-            border-top: 1px dashed rgba(128, 128, 128, 0.4);
-          }
+  // Адаптивность для мобильных устройств
+  @media (max-width: 992px) {
+    &__top {
+      flex-direction: column;
+    }
 
-          &__grid {
-            grid-template-columns: repeat(2, 1fr); // 2 колонки полей на планшете
-          }
-        }
-      }
+    &__divider {
+      width: 100%;
+      height: 1px;
+      align-self: auto;
+      border-left: none;
+      border-top: 1px dashed rgba(128, 128, 128, 0.4);
+    }
 
-      @media (max-width: 576px) {
-        .application-form {
-          padding: 0;
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 
-          &__card {
-            padding: 24px 16px;
-          }
+  @media (max-width: 576px) {
+    &__card {
+      padding: 24px 16px;
+    }
 
-          &__grid {
-            grid-template-columns: 1fr; // 1 колонка полей на телефоне
-          }
+    &__grid {
+      grid-template-columns: 1fr;
+    }
 
-          &__footer {
-            flex-direction: column;
-            align-items: stretch;
-          }
-        }
-      }
+    &__footer {
+      flex-direction: column;
+      align-items: stretch;
     }
   }
 }

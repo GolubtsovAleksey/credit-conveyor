@@ -1,5 +1,6 @@
 $font-main: 'Ubuntu', sans-serif;
 
+// цвета для 3лвл
 $color-primary: #003cff;
 $color-primary-hover: #002ec4;
 $color-accent-pink: #b4387a;
@@ -12,5 +13,12 @@ $color-card-light: #eaecee;
 $color-card-blue: #b2c5e6;
 $color-border: #e2e8f0;
 $color-footer-bg: #f3f3f3;
+
+// Новые цвета для UI-компонентов и состояний формы (4лвл)
+$color-focus-purple: #5b35d5; // фиолетовая рамка активного поля и бегунок слайдера
+$color-error: #ff5631; // красная рамка, иконка крестика и текст ошибки
+$color-success: #009846; // зелёная иконка галочки при валидном поле
+$color-input-bg: #f9f5e3; // кремовый фон полей ввода и селекта
+$color-tooltip-bg: #3d3d3d; // тёмно-серый фон всплывающей подсказки Tooltip
 
 $container-width: 1300px;

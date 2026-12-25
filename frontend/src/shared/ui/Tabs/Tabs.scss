@@ -1,0 +1,42 @@
+@use '../../../styles/variables' as *;
+
+/**
+ * Стили переиспользуемого компонента вкладок Tabs.
+ */
+.tabs {
+  &__nav {
+    display: flex;
+    gap: 32px;
+    border-bottom: 2px solid rgba(128, 128, 128, 0.2); // серая линия под всеми вкладками
+    margin-bottom: 48px;
+  }
+
+  &__tab {
+    background: none;
+    border: none;
+    padding: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-text-muted;
+    cursor: pointer;
+    position: relative;
+    bottom: -2px; // накладывает активное подчёркивание поверх серой линии
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease;
+
+    &--active {
+      border-bottom-color: $color-text-muted; // нижняя полоска активной вкладки
+    }
+
+    &:hover {
+      color: $color-text-dark;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__nav {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  }
+}

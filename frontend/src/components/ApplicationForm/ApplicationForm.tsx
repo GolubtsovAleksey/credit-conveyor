@@ -1,184 +1,230 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Divider } from '../../shared/ui/Divider';
+import { Input } from '../../shared/ui/Input';
+import { Label } from '../../shared/ui/Label';
+import { Loader } from '../../shared/ui/Loader';
+import { Select, type SelectOption } from '../../shared/ui/Select';
+import { Slider } from '../../shared/ui/Slider';
+import { prescoringSchema, type PrescoringFormData } from './prescoringSchema';
 import './ApplicationForm.scss';
 
+// Варианты срока кредита для выпадающего списка Select term
+const TERM_OPTIONS: SelectOption[] = [
+  { value: '6', label: '6 month' },
+  { value: '12', label: '12 month' },
+  { value: '18', label: '18 month' },
+  { value: '24', label: '24 month' },
+];
+
 /**
- * это форма оформления заявки (Customize your card — Step 1 of 5).
- * тут есть интерактивный слайдер суммы кредита и поля контактной информации.
+ * Форма оформления заявки (Customize your card — Step 1 of 5).
+ * На 4лвл подключил React Hook Form + Zod и базовые UI-компоненты из shared/ui.
  */
 export const ApplicationForm = () => {
-  const [amount, setAmount] = useState<number>(150000); // выбранная сумма на слайдере
-  const [submitted, setSubmitted] = useState<boolean>(false); // флаг отправки формы
+  const [isLoading, setIsLoading] = useState(false); // показ спиннера Loader при отправке
+  const [submitted, setSubmitted] = useState(false); // флаг успешной валидации и отправки
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); // отменяем стандартную перезагрузку страницы браузером
-    setSubmitted(true);
+  // Инициализирую форму с валидацией через схему Zod (mode: 'onTouched' проверяет поле при уходе фокуса)
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { errors, touchedFields },
+  } = useForm<PrescoringFormData>({
+    resolver: zodResolver(prescoringSchema),
+    mode: 'onTouched',
+    defaultValues: {
+      amount: 150000,
+      lastName: '',
+      firstName: '',
+      middleName: '',
+      term: '6',
+      email: '',
+      birthdate: '',
+      passportSeries: '',
+      passportNumber: '',
+    },
+  });
+
+  // Слежу за актуальной суммой кредита для отображения в правом блоке и в Slider
+  const currentAmount = watch('amount');
+
+  const onSubmit = (data: PrescoringFormData) => {
+    setIsLoading(true);
+    setSubmitted(false);
+
+    // Имитирую отправку запроса на бэкенд со спиннером Loader
+    setTimeout(() => {
+      console.log('Prescoring payload:', data);
+      setIsLoading(false);
+      setSubmitted(true);
+    }, 800);
   };
 
   return (
-    <section className="application-form" id="apply-form">
-      <form className="application-form__card" onSubmit={handleSubmit}>
-        {/* Верхний блок: слайдер суммы и выбранное значение справа */}
-        <div className="application-form__top">
-          <div className="application-form__slider-box">
-            <div className="application-form__header">
-              <h2 className="application-form__title">Customize your card</h2>
-              <span className="application-form__step">Step 1 of 5</span>
-            </div>
-
-            <div className="application-form__amount-control">
-              <label htmlFor="amount-range" className="application-form__amount-label">
-                Select amount
-              </label>
-              <div className="application-form__amount-current">
-                {amount.toLocaleString('ru-RU')}
+      <section className="application-form" id="apply-form">
+        <form className="application-form__card" onSubmit={handleSubmit(onSubmit)} noValidate>
+          {/* Верхний блок: слайдер суммы слева, разделитель Divider и выбранное значение справа */}
+          <div className="application-form__top">
+            <div className="application-form__slider-box">
+              <div className="application-form__header">
+                <h2 className="application-form__title">Customize your card</h2>
+                <span className="application-form__step">Step 1 of 5</span>
               </div>
-              <input
-                id="amount-range"
-                type="range"
-                min={15000}
-                max={600000}
-                step={5000}
-                value={amount}
-                onChange={(e) => setAmount(Number(e.target.value))} // обновляем сумму при движении ползунка
-                className="application-form__range"
+
+              <Slider
+                  value={currentAmount}
+                  onChange={(newAmount) =>
+                      setValue('amount', newAmount, { shouldValidate: true, shouldTouch: true })
+                  }
+                  error={errors.amount?.message}
               />
-              <div className="application-form__limits">
-                <span>15 000</span>
-                <span>600 000</span>
+            </div>
+
+            <Divider orientation="vertical" variant="dashed" className="application-form__divider" />
+
+            <div className="application-form__summary">
+              <h3 className="application-form__summary-title">You have chosen the amount</h3>
+              <p className="application-form__summary-value">
+                {(currentAmount || 0).toLocaleString('ru-RU')} ₽
+              </p>
+              <Divider className="application-form__summary-divider" />
+            </div>
+          </div>
+
+          {/* Нижний блок: 8 полей контактной и паспортной информации */}
+          <div className="application-form__contacts">
+            <h3 className="application-form__contacts-title">Contact Information</h3>
+
+            <div className="application-form__grid">
+              <div className="application-form__field">
+                <Label htmlFor="lastName" required>
+                  Your last name
+                </Label>
+                <Input
+                    id="lastName"
+                    type="text"
+                    placeholder="For Example Doe"
+                    error={errors.lastName?.message}
+                    isValid={Boolean(touchedFields.lastName && !errors.lastName)}
+                    {...register('lastName')}
+                />
+              </div>
+
+              <div className="application-form__field">
+                <Label htmlFor="firstName" required>
+                  Your first name
+                </Label>
+                <Input
+                    id="firstName"
+                    type="text"
+                    placeholder="For Example Jhon"
+                    error={errors.firstName?.message}
+                    isValid={Boolean(touchedFields.firstName && !errors.firstName)}
+                    {...register('firstName')}
+                />
+              </div>
+
+              <div className="application-form__field">
+                <Label htmlFor="middleName">Your patronymic</Label>
+                <Input
+                    id="middleName"
+                    type="text"
+                    placeholder="For Example Victorovich"
+                    error={errors.middleName?.message}
+                    isValid={Boolean(touchedFields.middleName && !errors.middleName)}
+                    {...register('middleName')}
+                />
+              </div>
+
+              <div className="application-form__field">
+                <Label htmlFor="term" required>
+                  Select term
+                </Label>
+                <Select
+                    id="term"
+                    options={TERM_OPTIONS}
+                    error={errors.term?.message}
+                    {...register('term')}
+                />
+              </div>
+
+              <div className="application-form__field">
+                <Label htmlFor="email" required>
+                  Your email
+                </Label>
+                <Input
+                    id="email"
+                    type="email"
+                    placeholder="test@gmail.com"
+                    error={errors.email?.message}
+                    isValid={Boolean(touchedFields.email && !errors.email)}
+                    {...register('email')}
+                />
+              </div>
+
+              <div className="application-form__field">
+                <Label htmlFor="birthdate" required>
+                  Your date of birth
+                </Label>
+                <Input
+                    id="birthdate"
+                    type="date"
+                    error={errors.birthdate?.message}
+                    isValid={Boolean(touchedFields.birthdate && !errors.birthdate)}
+                    {...register('birthdate')}
+                />
+              </div>
+
+              <div className="application-form__field">
+                <Label htmlFor="passportSeries" required>
+                  Your passport series
+                </Label>
+                <Input
+                    id="passportSeries"
+                    type="text"
+                    placeholder="0000"
+                    maxLength={4}
+                    error={errors.passportSeries?.message}
+                    isValid={Boolean(touchedFields.passportSeries && !errors.passportSeries)}
+                    {...register('passportSeries')}
+                />
+              </div>
+
+              <div className="application-form__field">
+                <Label htmlFor="passportNumber" required>
+                  Your passport number
+                </Label>
+                <Input
+                    id="passportNumber"
+                    type="text"
+                    placeholder="000000"
+                    maxLength={6}
+                    error={errors.passportNumber?.message}
+                    isValid={Boolean(touchedFields.passportNumber && !errors.passportNumber)}
+                    {...register('passportNumber')}
+                />
               </div>
             </div>
-          </div>
 
-          <div className="application-form__divider" />
+            <div className="application-form__footer">
+              {isLoading && <Loader size="sm" />}
 
-          <div className="application-form__summary">
-            <h3 className="application-form__summary-title">You have chosen the amount</h3>
-            <p className="application-form__summary-value">{amount.toLocaleString('ru-RU')} ₽</p>
-          </div>
-        </div>
-
-        {/* Нижний блок: контактные и паспортные данные */}
-        <div className="application-form__contacts">
-          <h3 className="application-form__contacts-title">Contact Information</h3>
-
-          <div className="application-form__grid">
-            <div className="application-form__field">
-              <label htmlFor="lastName" className="application-form__label">
-                Your last name <span className="application-form__required">*</span>
-              </label>
-              <input
-                id="lastName"
-                type="text"
-                placeholder="For Example Doe"
-                required
-                className="application-form__input"
-              />
-            </div>
-
-            <div className="application-form__field">
-              <label htmlFor="firstName" className="application-form__label">
-                Your first name <span className="application-form__required">*</span>
-              </label>
-              <input
-                id="firstName"
-                type="text"
-                placeholder="For Example Jhon"
-                required
-                className="application-form__input"
-              />
-            </div>
-
-            <div className="application-form__field">
-              <label htmlFor="middleName" className="application-form__label">
-                Your patronymic
-              </label>
-              <input
-                id="middleName"
-                type="text"
-                placeholder="For Example Victorovich"
-                className="application-form__input"
-              />
-            </div>
-
-            <div className="application-form__field">
-              <label htmlFor="term" className="application-form__label">
-                Select term <span className="application-form__required">*</span>
-              </label>
-              <select id="term" className="application-form__input" defaultValue="6">
-                <option value="6">6 month</option>
-                <option value="12">12 month</option>
-                <option value="18">18 month</option>
-                <option value="24">24 month</option>
-              </select>
-            </div>
-
-            <div className="application-form__field">
-              <label htmlFor="email" className="application-form__label">
-                Your email <span className="application-form__required">*</span>
-              </label>
-              <input
-                id="email"
-                type="email"
-                placeholder="test@gmail.com"
-                required
-                className="application-form__input"
-              />
-            </div>
-
-            <div className="application-form__field">
-              <label htmlFor="birthdate" className="application-form__label">
-                Your date of birth <span className="application-form__required">*</span>
-              </label>
-              <input
-                id="birthdate"
-                type="text"
-                placeholder="Select Date and Time"
-                required
-                className="application-form__input"
-              />
-            </div>
-
-            <div className="application-form__field">
-              <label htmlFor="passportSeries" className="application-form__label">
-                Your passport series <span className="application-form__required">*</span>
-              </label>
-              <input
-                id="passportSeries"
-                type="text"
-                placeholder="0000"
-                maxLength={4}
-                required
-                className="application-form__input"
-              />
-            </div>
-
-            <div className="application-form__field">
-              <label htmlFor="passportNumber" className="application-form__label">
-                Your passport number <span className="application-form__required">*</span>
-              </label>
-              <input
-                id="passportNumber"
-                type="text"
-                placeholder="000000"
-                maxLength={6}
-                required
-                className="application-form__input"
-              />
-            </div>
-          </div>
-
-          <div className="application-form__footer">
-            {submitted && (
-              <span className="application-form__success">
-                Application data is ready! (API integration on Level 4)
+              {submitted && !isLoading && (
+                  <span className="application-form__success">
+                Prescoring data is valid! Ready for API integration.
               </span>
-            )}
-            <button type="submit" className="application-form__submit">
-              Continue
-            </button>
+              )}
+
+              <button type="submit" className="application-form__submit" disabled={isLoading}>
+                Continue
+              </button>
+            </div>
           </div>
-        </div>
-      </form>
-    </section>
+        </form>
+      </section>
   );
 };
