@@ -1,0 +1,66 @@
+@use '../../../styles/variables' as *;
+
+/**
+ * Стили компонента Accordion (рамки, вопрос, ответ и анимация стрелки).
+ */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $color-border;
+  background-color: $color-white;
+
+  &__item {
+    border-bottom: 1px solid $color-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &--open .accordion__icon {
+      transform: rotate(180deg); // плавный разворот стрелки вверх при открытии
+    }
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 32px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  &__question {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #000000;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  &__answer {
+    padding: 0 32px 28px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #7b7454;
+  }
+
+  @media (max-width: 600px) {
+    &__header {
+      padding: 20px 16px;
+    }
+
+    &__answer {
+      padding: 0 16px 20px;
+    }
+  }
+}

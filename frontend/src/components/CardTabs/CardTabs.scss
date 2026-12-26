@@ -1,40 +1,11 @@
 @use '../../styles/variables' as *;
 
 /**
- * тут стили вкладок и сетки карточек преимуществ - .card-tabs
- * верхний ряд (3 карточки) и нижний ряд (2 широкие) построены через CSS Grid
+ * Стили контента вкладок секции CardTabs (About card, Rates, Cashback, FAQ).
+ * Навигация кнопок перенесена в shared/ui/Tabs, здесь оставил только сетки и списки внутри вкладок.
  */
 .card-tabs {
   margin-top: 48px;
-
-  &__nav {
-    display: flex;
-    gap: 32px;
-    border-bottom: 2px solid rgba(128, 128, 128, 0.2); // серая линия во всю ширину под табами
-    margin-bottom: 48px;
-  }
-
-  &__tab {
-    background: none;
-    border: none;
-    padding: 0 0 12px;
-    font-size: 16px;
-    font-weight: 500;
-    color: $color-text-muted;
-    cursor: pointer;
-    position: relative;
-    bottom: -2px; // накладывает активное подчёркивание поверх серой линии
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s ease;
-
-    &--active {
-      border-bottom-color: $color-text-muted; // нижняя полоска активного таба
-    }
-
-    &:hover {
-      color: $color-text-dark;
-    }
-  }
 
   &__grid {
     display: grid;
@@ -50,7 +21,7 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 
     &--blue {
-      background-color: $color-card-blue; // голубоватый фон для 2-й и 4-й карточек из макета
+      background-color: $color-card-blue;
     }
 
     &--wide {
@@ -80,39 +51,102 @@
     color: #000000;
   }
 
-  &__placeholder {
+  // Добавил стили таблицы для вкладки Rates and conditions
+  &__rates {
+    max-width: 1020px;
+  }
+
+  &__rates-row {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  &__rates-label {
+    color: #000000;
+  }
+
+  &__rates-value {
+    color: #4a5568;
+    white-space: pre-line; // чтобы символ \n в Transaction Alert переносил строку
+  }
+
+  // Добавил стили карточек для вкладки Cashback (сетка 3x2 из макета)
+  &__cashback-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  &__cashback-card {
     background-color: $color-card-light;
     border-radius: 28px;
     padding: 32px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+    &--blue {
+      background-color: $color-card-blue;
+    }
+  }
+
+  &__cashback-text {
     font-size: 16px;
     font-weight: 500;
+    line-height: 1.4;
+    color: #434343;
+    margin-bottom: 20px;
+  }
 
-    // Добавил адаптивность
-    @media (max-width: 992px) {
-      .card-tabs {
-        &__grid {
-          grid-template-columns: repeat(2, 1fr); // 2 колонки на планшете
-          gap: 24px;
-        }
+  &__cashback-percent {
+    font-size: 36px;
+    font-weight: 700;
+    color: #000000;
+  }
 
-        &__card,
-        &__card--wide {
-          grid-column: span 1;
-        }
-      }
+  // Добавил стили секций аккордеона во вкладке FAQ
+  &__faq {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  &__faq-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 992px) {
+    &__grid,
+    &__cashback-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
-    @media (max-width: 600px) {
-      .card-tabs {
-        &__nav {
-          flex-wrap: wrap;
-          gap: 16px;
-        }
+    &__card,
+    &__card--wide {
+      grid-column: span 1;
+    }
 
-        &__grid {
-          grid-template-columns: 1fr; // 1 колонка на телефоне
-        }
-      }
+    &__rates-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__grid,
+    &__cashback-grid {
+      grid-template-columns: 1fr;
     }
   }
 }

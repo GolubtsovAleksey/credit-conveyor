@@ -1,0 +1,25 @@
+@use '../../../styles/variables' as *;
+
+/**
+ * Стили всплывающей подсказки Tooltip.
+ */
+.tooltip {
+  position: relative; // точка отсчёта для позиционирования самой подсказки
+  display: inline-block;
+  cursor: pointer;
+
+  &__content {
+    position: absolute;
+    top: calc(100% + 12px); // размещаю подсказку прямо под элементом с отступом 12px
+    left: 0;
+    z-index: 10;
+    width: 240px;
+    padding: 12px 16px;
+    background-color: $color-tooltip-bg;
+    color: $color-white;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}

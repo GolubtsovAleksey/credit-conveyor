@@ -1,0 +1,38 @@
+@use '../../../styles/variables' as *;
+
+/**
+ * Стили компонента Loader — крутящееся кольцо по css.
+ */
+.loader {
+  display: inline-block;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: rgba(180, 56, 122, 0.2); // полупрозрачный фон кольца
+  border-top-color: $color-accent-pink; // яркая бегущая дуга из макета
+  animation: loader-spin 0.8s linear infinite;
+
+  &--sm {
+    width: 24px;
+    height: 24px;
+    border-width: 3px;
+  }
+
+  &--md {
+    width: 48px;
+    height: 48px;
+    border-width: 4px;
+  }
+
+  &--lg {
+    width: 70px;
+    height: 70px;
+    border-width: 5px;
+  }
+}
+
+// Задаю вращение на 360 градусов по кругу
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,29 @@
+/**
+ * Стили компонента Divider (горизонтальный и вертикальный разделители).
+ */
+.divider {
+  flex-shrink: 0; // чтобы flex-контейнер не сжимал линию до 0px
+
+  &--horizontal {
+    width: 100%;
+    height: 1px;
+    border-top: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  &--vertical {
+    width: 1px;
+    align-self: stretch; // растягиваю линию на всю высоту родительского flex-блока
+    border-left: 1px solid rgba(128, 128, 128, 0.2);
+  }
+
+  // Модификатор пунктирной линии (используется в форме заявки)
+  &--dashed.divider--horizontal {
+    border-top-style: dashed;
+    border-top-color: rgba(128, 128, 128, 0.4);
+  }
+
+  &--dashed.divider--vertical {
+    border-left-style: dashed;
+    border-left-color: rgba(128, 128, 128, 0.4);
+  }
+}

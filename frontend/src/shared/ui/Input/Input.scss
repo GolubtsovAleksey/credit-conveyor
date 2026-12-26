@@ -1,0 +1,63 @@
+@use '../../../styles/variables' as *;
+
+/**
+ * Стили базового поля ввода Input (состояния focus, error, valid).
+ */
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+
+  &__control {
+    position: relative; // точка отсчёта для иконки галочки/крестика справа внутри поля
+    display: flex;
+    align-items: center;
+  }
+
+  &__input {
+    width: 100%;
+    height: 40px;
+    padding: 0 42px 0 16px; // справа отступ 42px, чтобы текст не наезжал на иконку статуса
+    background-color: $color-input-bg;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 6px;
+    font-family: $font-main;
+    font-size: 14px;
+    color: $color-text-dark;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &::placeholder {
+      color: #808080;
+    }
+
+    &:focus {
+      border: 2px solid $color-focus-purple; // фиолетовая рамка при активном вводе из макета
+    }
+  }
+
+  // Красная рамка при наличии ошибки валидации
+  &--error &__input {
+    border: 2px solid $color-error;
+
+    &:focus {
+      border-color: $color-error;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none; // чтобы клик по иконке не мешал фокусироваться на самом поле
+  }
+
+  &__error-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: $color-error;
+  }
+}

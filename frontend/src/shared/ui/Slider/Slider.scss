@@ -1,0 +1,91 @@
+@use '../../../styles/variables' as *;
+
+/**
+ * Стили компонента Slider (рамка выбора суммы, поле числа и кастомный ползунок).
+ */
+.slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__control {
+    border: 1px solid $color-border;
+    border-radius: 10px;
+    padding: 20px 24px;
+    transition: border-color 0.2s ease;
+
+    &--error {
+      border-color: $color-error;
+    }
+  }
+
+  &__label {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 12px;
+  }
+
+  &__number {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: $font-main;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    outline: none;
+    margin-bottom: 10px;
+
+    // Убираю стандартные стрелочки вверх/вниз у input[type="number"]
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  &__range {
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    appearance: none;
+    cursor: pointer;
+    margin-bottom: 8px;
+
+    // Круглый фиолетовый бегунок (для Chrome/Edge/Safari)
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: $color-focus-purple;
+      cursor: pointer;
+    }
+
+    // Круглый фиолетовый бегунок (для Firefox)
+    &::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background-color: $color-focus-purple;
+      cursor: pointer;
+    }
+  }
+
+  &__limits {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 500;
+    color: #786d6d;
+  }
+
+  &__error-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: $color-error;
+  }
+}
