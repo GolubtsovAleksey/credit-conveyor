@@ -8,7 +8,7 @@ import { Divider } from '../../shared/ui/Divider';
 import { Accordion, type AccordionItem } from '../../shared/ui/Accordion';
 import './CardTabs.scss';
 
-// Строки таблицы для вкладки Rates and conditions (данные из макета Figma)
+// Строки таблицы для вкладки Rates and conditions (из Figma)
 const RATES_DATA = [
     { label: 'Card currency', value: 'RUB' },
     { label: 'Interest free period', value: '0% up to 160 days' },
@@ -26,7 +26,7 @@ const RATES_DATA = [
     },
 ];
 
-// Карточки кэшбэка для вкладки Cashback (данные из макета Figma)
+// Карточки кэшбэка для вкладки Cashback (из Figma)
 const CASHBACK_DATA = [
     { text: 'For food delivery, cafes and restaurants', percent: '5%', isBlue: false },
     { text: 'In supermarkets with our subscription', percent: '5%', isBlue: true },
@@ -185,7 +185,7 @@ export const CardTabs = () => {
             ),
         },
         {
-            // Добавил два блока FAQ с компонентом Accordion (открывается только один вопрос за раз)
+            // Добавил два блока FAQ с компонентом Accordion (открываю только 1 вопрос за раз)
             id: 'faq',
             label: 'FAQ',
             content: (

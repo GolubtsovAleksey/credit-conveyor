@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-// Регулярное выражение для проверки только латинских букв
+// Регул для проверки латинских букв
 const LATIN_ONLY_REGEX = /^[a-zA-Z]+$/;
 
-// Вспомогательная функция проверки возраста >= 18 лет по дате рождения гггг-мм-дд
+// функция проверки возраста >= 18 лет по дате рождения гггг-мм-дд
 const isAdult = (dateString: string): boolean => {
     const birthDate = new Date(dateString);
     if (Number.isNaN(birthDate.getTime())) {
