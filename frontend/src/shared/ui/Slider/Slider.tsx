@@ -2,18 +2,15 @@ import type { ChangeEvent } from 'react';
 import './Slider.scss';
 
 interface SliderProps {
-    value: number; // текущая сумма из формы
+    value: number;
     onChange: (value: number) => void; // колбэк для обновления суммы при вводе или движении ползунка
-    min?: number; // минимальная граница ползунка (15 000)
-    max?: number; // максимальная граница (600 000)
-    step?: number; // шаг изменения (5 000)
-    label?: string; // заголовок внутри рамки (Select amount)
-    error?: string; // сообщение об ошибке, если сумма вышла за пределы
+    min?: number;
+    max?: number;
+    step?: number;
+    label?: string;
+    error?: string;
 }
 
-/**
- * Компонент выбора суммы: связывает числовое поле ввода и ползунок (range).
- */
 export const Slider = ({
                            value,
                            onChange,

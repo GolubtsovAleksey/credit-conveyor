@@ -1,8 +1,5 @@
-@use '../../../styles/variables' as *;
+@use '../../../app/styles/variables' as *;
 
-/**
- * Стили выпадающего списка Select (кремовый фон, кастомная стрелка, состояния focus и error).
- */
 .select-field {
   display: flex;
   flex-direction: column;

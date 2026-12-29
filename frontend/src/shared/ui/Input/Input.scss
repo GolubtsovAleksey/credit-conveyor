@@ -1,8 +1,6 @@
-@use '../../../styles/variables' as *;
+@use '../../../app/styles/variables' as *;
 
-/**
- * Стили базового поля ввода Input (состояния focus, error, valid).
- */
+
 .input-field {
   display: flex;
   flex-direction: column;

@@ -1,8 +1,5 @@
-@use '../../../styles/variables' as *;
+@use '../../../app/styles/variables' as *;
 
-/**
- * Стили компонента Slider (рамка выбора суммы, поле числа и кастомный ползунок).
- */
 .slider-box {
   display: flex;
   flex-direction: column;

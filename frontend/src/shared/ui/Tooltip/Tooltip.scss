@@ -1,8 +1,5 @@
-@use '../../../styles/variables' as *;
+@use '../../../app/styles/variables' as *;
 
-/**
- * Стили всплывающей подсказки Tooltip.
- */
 .tooltip {
   position: relative; // точка отсчёта для позиционирования самой подсказки
   display: inline-block;

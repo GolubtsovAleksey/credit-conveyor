@@ -1,0 +1,45 @@
+@use '@app/styles/variables' as *;
+
+.header {
+  padding: 16px 0;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: $color-accent-pink;
+  }
+
+  &__button {
+    background-color: $color-primary;
+    color: $color-white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #7796c0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__container {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    &__nav {
+      order: 3;
+      width: 100%;
+    }
+  }
+}

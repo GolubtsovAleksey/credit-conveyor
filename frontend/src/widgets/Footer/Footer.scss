@@ -1,0 +1,80 @@
+@use '@app/styles/variables' as *;
+
+.footer {
+  margin-top: 96px;
+  padding: 64px 0 96px;
+  background-color: $color-footer-bg;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__logo-img {
+    height: 50px;
+    width: auto;
+    display: block;
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__phone {
+    font-size: 30px;
+    font-weight: 700;
+    color: #000000;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__email {
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-text-main;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__nav {
+    margin-bottom: 32px;
+  }
+
+  &__divider {
+    height: 2px;
+    background-color: $color-white;
+    margin-bottom: 32px;
+  }
+
+  &__cookies {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $color-text-main;
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 64px;
+    padding: 48px 0 64px;
+
+    &__top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    &__phone {
+      font-size: 24px;
+    }
+  }
+}

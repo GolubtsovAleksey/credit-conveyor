@@ -1,8 +1,5 @@
-@use '../../../styles/variables' as *;
+@use '../../../app/styles/variables' as *;
 
-/**
- * Стили компонента Loader — крутящееся кольцо по css.
- */
 .loader {
   display: inline-block;
   border-radius: 50%;

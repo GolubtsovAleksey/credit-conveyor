@@ -1,16 +1,13 @@
 import type { InputHTMLAttributes, Ref } from 'react';
 import './Input.scss';
 
-// Наследую стандартные атрибуты <input> (type, placeholder, maxLength...) и добавляю состояния формы
+// Наследую стандартные атрибуты <input> и добавляю состояния формы
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-    error?: string; // текст ошибки валидации (если есть — включаю красную рамку и крестик)
-    isValid?: boolean; // флаг успешной проверки (если true и нет ошибки — показываю зелёную галочку)
-    ref?: Ref<HTMLInputElement>; // проброс ссылки внутрь <input> для React Hook Form (в React 19 работает как обычный проп)
+    error?: string;
+    isValid?: boolean;
+    ref?: Ref<HTMLInputElement>;
 }
 
-/**
- * Текстовое поле формы с поддержкой состояний фокуса, ошибки и успеха.
- */
 export const Input = ({
                           error,
                           isValid = false,

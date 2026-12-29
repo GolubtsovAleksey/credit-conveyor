@@ -2,13 +2,10 @@ import { useState, type ReactNode } from 'react';
 import './Tooltip.scss';
 
 interface TooltipProps {
-    text: string; // текст, который покажется во всплывающей подсказке
+    text: string; // текст во всплывающей подсказке
     children: ReactNode; // любой элемент внутри, на который мы наводим мышку
 }
 
-/**
- * Всплывающая подсказка при наведении курсора на элемент (Up to 160 days, Up to 600 000 ₽, 0 ₽).
- */
 export const Tooltip = ({ text, children }: TooltipProps) => {
     const [isVisible, setIsVisible] = useState(false); // отвечает за показ и скрытие подсказки
 

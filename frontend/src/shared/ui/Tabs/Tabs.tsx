@@ -13,9 +13,6 @@ interface TabsProps {
     defaultActiveId?: string;
 }
 
-/**
- * Переиспользуемый компонент вкладок (Tabs) с переключением контента.
- */
 export const Tabs = ({ items, defaultActiveId }: TabsProps) => {
     // Храню id активной вкладки; по умолчанию беру переданный или самый первый из списка
     const [activeId, setActiveId] = useState<string>(defaultActiveId ?? items[0]?.id ?? '');

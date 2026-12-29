@@ -1,8 +1,5 @@
-@use '../../../styles/variables' as *;
+@use '../../../app/styles/variables' as *;
 
-/**
- * Стили компонента Accordion (рамки, вопрос, ответ и анимация стрелки).
- */
 .accordion {
   display: flex;
   flex-direction: column;

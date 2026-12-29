@@ -6,9 +6,6 @@ interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
     required?: boolean;
 }
 
-/**
- * Подпись для полей формы с поддержкой красной звёздочки обязательности.
- */
 export const Label = ({ children, required = false, className = '', ...rest }: LabelProps) => {
     const labelClassName = `label ${className}`.trim();
 

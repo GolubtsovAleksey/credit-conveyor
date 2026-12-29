@@ -1,13 +1,10 @@
-@use '../../../styles/variables' as *;
+@use '@app/styles/variables' as *;
 
-/**
- * Стили переиспользуемого компонента вкладок Tabs.
- */
 .tabs {
   &__nav {
     display: flex;
     gap: 32px;
-    border-bottom: 2px solid rgba(128, 128, 128, 0.2); // серая линия под всеми вкладками
+    border-bottom: 2px solid rgba(128, 128, 128, 0.2);
     margin-bottom: 48px;
   }
 
@@ -20,12 +17,14 @@
     color: $color-text-muted;
     cursor: pointer;
     position: relative;
-    bottom: -2px; // накладывает активное подчёркивание поверх серой линии
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s ease;
+    bottom: -2px; // Накладываю активную полоску прямо поверх общей нижней линии
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
 
     &--active {
-      border-bottom-color: $color-text-muted; // нижняя полоска активной вкладки
+      color: $color-text-dark;
+      font-weight: 700;
+      border-bottom-color: $color-text-muted;
     }
 
     &:hover {

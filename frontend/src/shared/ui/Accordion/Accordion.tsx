@@ -12,9 +12,6 @@ interface AccordionProps {
     items: AccordionItem[];
 }
 
-/**
- * Компонент аккордеона с режимом "только одна открытая панель".
- */
 export const Accordion = ({ items }: AccordionProps) => {
     // Храню id единственного открытого пункта (null — значит все закрыты)
     const [openId, setOpenId] = useState<string | null>(null);

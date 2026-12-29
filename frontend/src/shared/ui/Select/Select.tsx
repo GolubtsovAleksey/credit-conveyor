@@ -14,9 +14,6 @@ interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
     ref?: Ref<HTMLSelectElement>; // проброс ссылки внутрь <select> для React Hook Form
 }
 
-/**
- * Выпадающий список (обёртка над стандартным <select>) с поддержкой состояний ошибки и успеха.
- */
 export const Select = ({
                            options,
                            error,

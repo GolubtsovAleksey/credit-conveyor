@@ -1,8 +1,5 @@
-@use '../../../styles/variables' as *;
+@use '../../../app/styles/variables' as *;
 
-/**
- * Стили компонента Label для подписей над полями формы.
- */
 .label {
   display: inline-block;
   font-size: 16px;
