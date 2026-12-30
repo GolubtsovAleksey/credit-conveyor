@@ -1,0 +1,143 @@
+@use '@app/styles/variables' as *;
+
+// Стили карточек новостей и кнопок слайдера
+.home-news {
+  margin-bottom: 96px;
+
+  &__title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 12px;
+  }
+
+  &__subtitle {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-text-main;
+    margin-bottom: 40px;
+  }
+
+  &__track {
+    display: flex;
+    gap: 32px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 8px 4px 16px;
+    scrollbar-width: none; // скрываю скроллбар, листаем кнопками
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__card {
+    flex: 0 0 320px;
+    height: 448px;
+    scroll-snap-align: start;
+    background-color: $color-white;
+    border: 1px solid rgba(187, 187, 187, 0.2);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow:
+            0 2px 4px rgba(0, 0, 0, 0.2),
+            0 0 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  &__image {
+    width: 256px;
+    max-width: 100%;
+    height: 120px;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  &__card-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #000000;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    a:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__card-desc {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #000000;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  &__arrow {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 1px solid $color-primary;
+    background-color: $color-white;
+    color: $color-primary;
+    font-size: 22px;
+    cursor: pointer;
+    transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            color 0.2s ease;
+
+    &:hover {
+      background-color: $color-primary-hover;
+      border-color: $color-primary-hover;
+      color: $color-white;
+    }
+
+    &--primary {
+      background-color: $color-primary;
+      color: $color-white;
+    }
+  }
+
+  @media (max-width: 576px) {
+    margin-bottom: 64px;
+
+    // На узких экранах карточка занимает 100% ширины контейнера без обрезки
+    &__card {
+      flex: 0 0 100%;
+      height: auto;
+      min-height: 400px;
+      padding: 24px;
+    }
+
+    &__controls {
+      justify-content: center;
+    }
+  }
+}

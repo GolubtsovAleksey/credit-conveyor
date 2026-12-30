@@ -1,0 +1,105 @@
+@use '@app/styles/variables' as *;
+
+.loan-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 24px;
+  padding: 48px 32px;
+  border-radius: 28.8px;
+  background: linear-gradient(180deg, rgba(203, 213, 224, 0.78) 0%, rgba(254, 235, 200, 0.7) 100%);
+  box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.2),
+          0 0 8px rgba(0, 0, 0, 0.08);
+
+
+  &__content {
+    max-width: 620px;
+  }
+
+  &__title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: $color-white;
+    margin-bottom: 32px;
+  }
+
+  &__subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $color-text-main;
+    margin-bottom: 32px;
+  }
+
+  &__terms {
+    display: flex;
+    gap: 64px;
+    margin-bottom: 32px;
+  }
+
+  &__term-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__term-value {
+    display: block; // чтобы цифра и подпись не встали в ряд внутри Tooltip
+    font-size: 20px;
+    font-weight: 700;
+    color: #3d3d3d;
+    margin-bottom: 8px;
+  }
+
+  &__term-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #3d3d3d;
+  }
+
+  &__button {
+    padding: 16px 24px;
+  }
+
+  &__image-wrapper {
+    flex-shrink: 0; // не даю картинке сжиматься на узких экранах
+  }
+
+  &__image {
+    width: 380px;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 992px) {
+    flex-direction: column;
+    text-align: center;
+
+    &__terms {
+      justify-content: center;
+      gap: 32px;
+    }
+
+    &__image {
+      width: 100%;
+      max-width: 340px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    padding: 32px 20px;
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__terms {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+}

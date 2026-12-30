@@ -1,0 +1,41 @@
+@use '@app/styles/variables' as *;
+
+.tabs {
+  &__nav {
+    display: flex;
+    gap: 32px;
+    border-bottom: 2px solid rgba(128, 128, 128, 0.2);
+    margin-bottom: 48px;
+  }
+
+  &__tab {
+    background: none;
+    border: none;
+    padding: 0 0 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: $color-text-muted;
+    cursor: pointer;
+    position: relative;
+    bottom: -2px; // Накладываю активную полоску прямо поверх общей нижней линии
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+
+    &--active {
+      color: $color-text-dark;
+      font-weight: 700;
+      border-bottom-color: $color-text-muted;
+    }
+
+    &:hover {
+      color: $color-text-dark;
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__nav {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  }
+}

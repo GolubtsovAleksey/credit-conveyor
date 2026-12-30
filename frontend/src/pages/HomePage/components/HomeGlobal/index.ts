@@ -1,0 +1,1 @@
+export { HomeGlobal } from './HomeGlobal';

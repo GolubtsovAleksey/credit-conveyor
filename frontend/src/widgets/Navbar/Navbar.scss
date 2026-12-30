@@ -1,0 +1,43 @@
+@use '@app/styles/variables' as *;
+
+.navbar {
+  &__list {
+    display: flex;
+    align-items: center;
+  }
+
+  &__link {
+    font-size: 16px;
+    font-weight: 700;
+    color: $color-text-dark;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &--active {
+      color: #b2a35f;
+    }
+  }
+
+  &--header {
+    .navbar__list {
+      gap: 40px;
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+
+      .navbar__list {
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  &--footer {
+    .navbar__list {
+      flex-wrap: wrap;
+      gap: 16px 32px;
+    }
+  }
+}

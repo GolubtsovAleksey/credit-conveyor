@@ -1,0 +1,143 @@
+@use '@app/styles/variables' as *;
+
+.application-form {
+  margin-top: 64px;
+
+  &__card {
+    background-color: $color-white;
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  &__top {
+    display: flex;
+    align-items: stretch;
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+
+  &__slider-box {
+    flex: 1;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #000000;
+  }
+
+  &__step {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+  }
+
+  &__summary {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__summary-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 16px;
+  }
+
+  &__summary-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 12px;
+  }
+
+  &__summary-divider {
+    max-width: 220px;
+  }
+
+  &__contacts-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 24px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); // 4 колонки для полей ввода
+    gap: 20px 16px;
+    margin-bottom: 24px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; // прижимаю кнопку Continue к правому краю
+    gap: 24px;
+  }
+
+  &__success {
+    font-size: 14px;
+    font-weight: 500;
+    color: $color-success;
+  }
+
+  &__submit {
+    padding: 16px 36px;
+
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+
+  @media (max-width: 992px) {
+    &__top {
+      flex-direction: column;
+    }
+
+    &__divider {
+      width: 100%;
+      height: 1px;
+      align-self: auto;
+      border-left: none;
+      border-top: 1px dashed rgba(128, 128, 128, 0.4);
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 576px) {
+    &__card {
+      padding: 24px 16px;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}
