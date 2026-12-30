@@ -1,0 +1,65 @@
+@use '@app/styles/variables' as *;
+
+.home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 96px;
+  margin-top: 48px;
+
+  &__content {
+    max-width: 610px;
+  }
+
+  &__title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: $color-text-dark;
+    margin-bottom: 36px;
+  }
+
+  &__button {
+    display: inline-block;
+    background-color: $color-primary;
+    color: $color-white;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 24px;
+    border-radius: 16px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $color-primary-hover;
+    }
+  }
+
+  &__image-wrap {
+    flex-shrink: 0;
+  }
+
+  &__image {
+    width: 518px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: flex-start;
+
+    &__title {
+      font-size: 36px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    margin-bottom: 64px;
+
+    &__title {
+      font-size: 28px;
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Loader } from '@shared/ui';
-import { Layout } from '@widgets/Layout';
+import { Layout } from '../layout';
 import { ROUTES } from './routes.const';
 
 // Ленивая загрузка страниц для разделения бандла на чанки

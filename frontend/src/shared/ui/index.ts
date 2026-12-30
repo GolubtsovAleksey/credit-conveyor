@@ -10,3 +10,4 @@ export { Slider } from './Slider';
 export { Tabs } from './Tabs';
 export type { TabItem } from './Tabs';
 export { Tooltip } from './Tooltip';
+export { Button } from './Button';

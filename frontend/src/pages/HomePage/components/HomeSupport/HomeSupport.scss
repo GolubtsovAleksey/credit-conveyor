@@ -1,0 +1,89 @@
+@use '@app/styles/variables' as *;
+
+// Стили формы подписки на рассылку
+.home-support {
+  text-align: center;
+
+  &__label {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #eb801d;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    font-size: 30px;
+    font-weight: 700;
+    color: $color-text-dark;
+    margin-bottom: 8px;
+  }
+
+  &__subtitle {
+    font-size: 30px;
+    font-weight: 500;
+    color: $color-text-dark;
+    margin-bottom: 40px;
+  }
+
+  &__form {
+    max-width: 525px;
+    min-height: 90px;
+    margin: 0 auto;
+    background-color: $color-white;
+    border-radius: 20px;
+    padding: 16px 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+  }
+
+  &__mail-icon {
+    font-size: 22px;
+    color: #9092b0;
+  }
+
+  &__input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 20px;
+    color: $color-text-dark;
+
+    &::placeholder {
+      font-size: 20px;
+      font-weight: 400;
+      color: #9092b0;
+    }
+  }
+
+  &__button {
+    padding: 14px 24px;
+  }
+
+  &__success {
+    font-size: 18px;
+    font-weight: 700;
+    color: $color-success;
+  }
+
+  @media (max-width: 576px) {
+    &__form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__button {
+      width: 100%;
+    }
+  }
+}

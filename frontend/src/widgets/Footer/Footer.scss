@@ -28,10 +28,10 @@
     font-size: 30px;
     font-weight: 700;
     color: #000000;
-    transition: opacity 0.2s ease;
+    transition: color 0.2s ease;
 
     &:hover {
-      opacity: 0.7;
+      color: #b2a35f;
     }
   }
 
@@ -42,7 +42,7 @@
     transition: color 0.2s ease;
 
     &:hover {
-      color: $color-primary;
+      color: #b2a35f;
     }
   }
 
